@@ -49,7 +49,7 @@
 | acpc | [GitHub](https://github.com/Junxiao-Liao/acpc) | Multi-harness agent orchestrator via ACP. Harness-like TUI, Electron desktop, and web chat/remote control | Rust, Ratatui, Axum, Turso, Electron, React, TypeScript, Podman |
 | lh | [GitHub](https://github.com/Junxiao-Liao/lh) | Lightweight AI coding agent harness with a Lua extension system and optional Linux microVM sandboxing | Rust, Ratatui, Lua (mlua), Turso, Toasty, microsandbox, ACP |
 | Merge-Images | [Desktop](https://github.com/Junxiao-Liao/Merge-Images), [Web](https://github.com/Junxiao-Liao/Merge-Images-Web), [Model](https://huggingface.co/jxxxll/scrollstitch-onnx) | Cross-platform desktop app and Web PWA for image merging and scrolling-screenshot stitching using a custom ONNX model | PyTorch, C#, F#, .NET, Avalonia, React, Web Workers |
-| r-listener | [GitHub](https://github.com/Junxiao-Liao/r-listener) | Multi-tenant serverless music streaming on Cloudflare Workers | Hono v4, Drizzle ORM, D1, R2, React, MUI, TanStack Query, Zustand |
+| r-listener | [GitHub](https://github.com/Junxiao-Liao/r-listener) | Multi-tenant serverless music streaming on Cloudflare Workers | Hono, Drizzle ORM, D1, R2, React, MUI, TanStack Query, Zustand |
 
 ## Skills
 

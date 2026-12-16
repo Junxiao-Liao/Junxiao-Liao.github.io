@@ -48,7 +48,7 @@
 | acpc | [GitHub](https://github.com/Junxiao-Liao/acpc) | 基于 ACP 的多 Harness Agent 编排器，提供类 Harness TUI、Electron 桌面端及 Web 对话与远程控制 | Rust, Ratatui, Axum, Turso, Electron, React, TypeScript, Podman |
 | lh | [GitHub](https://github.com/Junxiao-Liao/lh) | 轻量级 AI 编程 Agent Harness，支持 Lua 扩展系统与可选 Linux microVM 沙箱隔离 | Rust, Ratatui, Lua (mlua), Turso, Toasty, microsandbox, ACP |
 | Merge-Images | [桌面端](https://github.com/Junxiao-Liao/Merge-Images)、[Web](https://github.com/Junxiao-Liao/Merge-Images-Web)、[模型](https://huggingface.co/jxxxll/scrollstitch-onnx) | 跨平台桌面应用与 Web PWA，支持图片拼接及基于自研 ONNX 模型的长截图缝合 | PyTorch, C#, F#, .NET, Avalonia, React, Web Workers |
-| r-listener | [GitHub](https://github.com/Junxiao-Liao/r-listener) | 基于 Cloudflare Workers 的多租户无服务器音乐流媒体 | Hono v4, Drizzle ORM, D1, R2, React, MUI, TanStack Query, Zustand |
+| r-listener | [GitHub](https://github.com/Junxiao-Liao/r-listener) | 基于 Cloudflare Workers 的多租户无服务器音乐流媒体 | Hono, Drizzle ORM, D1, R2, React, MUI, TanStack Query, Zustand |
 
 ## 技能
 
