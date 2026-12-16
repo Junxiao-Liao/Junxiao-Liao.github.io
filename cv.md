@@ -22,25 +22,21 @@
 
 **Software Engineer Intern** *Nov 2025 - Aug 2026*
 
-**Document Processing:** enterprise platform (**NestJS**, **React**, **PHP/CodeIgniter**, **GraphQL**, **gRPC**)
-1. Owned migration of the admin console from legacy PHP (CodeIgniter, Smarty) to **React** frontends, **NestJS GraphQL** backend, and **gRPC** services, including user, group, announcement, and history management features.
-1. Hardened **GraphQL** authorization and credential handling: added resolver access controls and masked sensitive configuration values.
-1. Built new features: **NestJS** caching module with **Redis**, new features in documents processing pages and configuration settings, **Apache** server monitoring pages.
-
-**Procurement Analytics:** supplier data enrichment (**Python**, **FastAPI**, **Prefect**, **TimescaleDB**, **Polars**)
-1. Built a **browser-automation** enrichment agent in **Prefect**: **Lightpanda** headless engine with **Patchright** (stealth Playwright) fallback, per-domain compatibility routing, and LLM-based source-quality checks.
-1. Rebuilt the price-statistics pipeline on **TimescaleDB** hypertables and a **Polars** engine, cutting a core query from over 4 minutes to about 1 second and validating correctness with a differential test.
-1. Prototyped substitute-product matching: **DINOv3** image embedding and text embeddings, and an **LLM judge** to classify candidate pairs.
-1. Delta fine-tuned **Kev-4B** (Qwen3.5-4B-Base + **LoRA** adapter + pointer head) from the released checkpoint on synthetic data.
+1. **AI Training**: Applied **LoRA SFT** to open-weights LLMs (**Qwen**, **LFM**) on synthetic data for downstream tasks, including structured extraction, Jev-like decision-making, and multimodal item matching.
+1. **GPU Inference Infra**: Ported an LLM inference built for newer GPU architectures, including speculative decoding, to older-generation GPUs using custom **Triton** kernels (**+37–54%** decode, up to **1.8x** prefill); ran resumable **Kubernetes**-managed **vLLM** multi-LoRA and **llguidance** grammar-constrained batch inference.
+1. **Backend, Data Processing**: Automated analytics report generation (**FastAPI**, **React**, **PostgreSQL**, and **~5x** faster rendering); rebuilt slow SQL statistics aggregation with **TimescaleDB** and **Polars** (**4+ min to ~1s**).
+1. **Web Automation**: Built a headless browser-automation enrichment agent.
+1. **Full-Stack Development**: Migrated pages from legacy **PHP** (CodeIgniter, Smarty) to **React**, **NestJS GraphQL**, and **gRPC**.
 
 ### Car Innovation Intern | Beijing, China: [**Volkswagen Group, Cariad China**](https://volkswagengroupchina.com.cn/en/brands/cariad) *Oct 2023 - Jun 2024 (8 mo)*
-1. **Backend, DevOps**: Built a centralized **RESTful API service** (**python-can** and **FastAPI**) standardizing **CAN signal** read and write workflows, replacing redundant team-specific hardware and enabling unified vehicle bus data access.
-1. **Embedded**: Developed components for a **voice control system** on **embedded Linux** (ARM Cortex-A53 SBC), integrating a **microphone array** and **CAN bus** communication.
+
+1. **Embedded Linux**: Developed components for an **ARM Cortex-A53** embedded Linux voice-control system, integrating a **microphone array** with **CAN bus** communication.
+1. **Backend, Hardware API**: Built a centralized **FastAPI** and **python-can** REST service standardizing vehicle **CAN signal** reads and writes, replacing redundant per-team hardware setups.
 
 ### Full-Stack Developer Intern | Jinan, China: [**Pansoft Co., Limited**](https://www.pansoft.com/contents/en/) *Jul 2023 - Oct 2023 (3 mo)*
 
-1. **ML**: Expanded the ERP form classification model from 5 to 15 categories; addressed severe class imbalance (minority classes less than 100 samples, others in the thousands) using **SMOTE** oversampling, raising recall from 20% to 80%.
-1. **Backend, Architecture, Performance**: Profiled and traced slow report generation; designed **SQL and ORM optimization** and **connection pooling** solutions.
+1. **ML**: Expanded form classification from 5 to 15 categories and resolved class imbalance via **SMOTE**, raising minority-class recall from **20% to 80%**.
+1. **Backend Performance**: Profiled slow report generation and implemented **SQL/ORM** and **connection-pooling** optimizations.
 
 ## Projects
 
@@ -53,9 +49,9 @@
 
 ## Skills
 
-- **Languages**: Python, TypeScript, C#, F#, Lua, PHP, C++, Rust
-- **Backend**: NestJS, FastAPI, ASP.NET, Axum, Hono, CodeIgniter; GraphQL, gRPC, REST; TypeORM, SQLAlchemy, Prisma
-- **Frontend**: React, Redux; Electron; Avalonia
-- **Data**: PostgreSQL, TimescaleDB, pgvector; MySQL, SQLite, Redis, MongoDB; MinIO; Polars, Prefect
-- **AI / Machine Learning**: PyTorch, Transformers, scikit-learn; LLM fine-tuning (LoRA); embeddings; Agent Protocols (ACP, MCP)
-- **Infrastructure**: Docker, Linux (POSIX, Bash, systemd), CI (GitHub Actions, Bitbucket Pipelines), Cloudflare Workers (D1, R2, Queues)
+- **Languages**: Python, TypeScript, Rust, C#, F#, C++, Lua, PHP
+- **Web**: NestJS, FastAPI, Axum, ASP.NET, Hono; React, Electron, Avalonia; GraphQL, gRPC, REST
+- **AI**: PyTorch, Transformers, PEFT (LoRA), ONNX, scikit-learn; embeddings; Agents (ACP, MCP)
+- **Inference & GPU Infra**: vLLM (multi-LoRA, speculative decoding), Triton, CUDA, llguidance
+- **Data & Storage**: PostgreSQL (ltree, pgvector), TimescaleDB, SQLite, Redis, Polars, Prefect, MinIO
+- **DevOps**: Kubernetes, Docker/Podman, Linux (embedded ARM, POSIX, Bash, systemd, CAN bus), CI/CD, Cloudflare Workers
