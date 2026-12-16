@@ -45,16 +45,16 @@
 
 | 项目 | 链接 | 简介 | 技术栈 |
 |---|---|---|---|
-| 本科毕业设计 | [GitHub](https://github.com/Junxiao-Liao/Doc-Ocr-Categorizer) | 文档OCR分类: RapidOCR + 语义嵌入 + pgvector推荐 | React, FastAPI, PostgreSQL, MinIO, RapidOCR, pgvector |
-| SimpleBackendFramework | [GitHub](https://github.com/Junxiao-Liao/SimpleBackendFramework) | 基于原生 TCP 的 HTTP/1.1 服务器：路由、自定义线程池、并发集合 | C#, .NET 8 |
-| r-listener | [GitHub](https://github.com/Junxiao-Liao/r-listener) | 多租户无服务器音乐流媒体（Cloudflare Workers）：音频/LRC 上传与播放、歌单、播放队列、管理后台 | Hono v4, Drizzle ORM, D1, R2, Svelte 5, TanStack Query |
-| Merge-Images-Web | [GitHub](https://github.com/Junxiao-Liao/Merge-Images-Web) | Rust/WASM 图片拼接（Web Worker 中运行，基于 NCC 的重叠检测） | Rust, WASM, SvelteKit 5, Tailwind v4 |
+| acpc | [GitHub](https://github.com/Junxiao-Liao/acpc) | 基于 ACP 的多 Harness Agent 编排器，提供类 Harness TUI、Electron 桌面端及 Web 对话与远程控制 | Rust, Ratatui, Axum, Turso, Electron, React, TypeScript, Podman |
+| lh | [GitHub](https://github.com/Junxiao-Liao/lh) | 轻量级 AI 编程 Agent Harness，支持 Lua 扩展系统与可选 Linux microVM 沙箱隔离 | Rust, Ratatui, Lua (mlua), Turso, Toasty, microsandbox, ACP |
+| Merge-Images | [桌面端](https://github.com/Junxiao-Liao/Merge-Images)、[Web](https://github.com/Junxiao-Liao/Merge-Images-Web)、[模型](https://huggingface.co/jxxxll/scrollstitch-onnx) | 跨平台桌面应用与 Web PWA，支持图片拼接及基于自研 ONNX 模型的长截图缝合 | PyTorch, C#, F#, .NET, Avalonia, React, Web Workers |
+| r-listener | [GitHub](https://github.com/Junxiao-Liao/r-listener) | 基于 Cloudflare Workers 的多租户无服务器音乐流媒体 | Hono v4, Drizzle ORM, D1, R2, React, MUI, TanStack Query, Zustand |
 
 ## 技能
 
-- **编程语言**：Python、TypeScript、C#、PHP、C++、Rust
-- **后端**：NestJS、FastAPI、ASP.NET、CodeIgniter；GraphQL、gRPC、REST；TypeORM、SQLAlchemy、Prisma
-- **前端**：React、Redux、Apollo Client
+- **编程语言**：Python、TypeScript、C#、F#、Lua、PHP、C++、Rust
+- **后端**：NestJS、FastAPI、ASP.NET、Axum、Hono、CodeIgniter；GraphQL、gRPC、REST；TypeORM、SQLAlchemy、Prisma
+- **前端**：React、Redux；Electron；Avalonia
 - **数据**：PostgreSQL、TimescaleDB、pgvector；MySQL、SQLite、Redis、MongoDB；MinIO；Polars、Prefect
-- **AI / 机器学习**：PyTorch、Transformers、scikit-learn；LLM 微调（LoRA）；嵌入向量
+- **AI / 机器学习**：PyTorch、Transformers、scikit-learn；LLM 微调（LoRA）；嵌入向量；Agent 协议（ACP、MCP）
 - **基础设施**：Docker、Linux（POSIX、Bash、systemd）、CI（GitHub Actions、Bitbucket Pipelines）、Cloudflare Workers（D1、R2、Queues）

@@ -46,16 +46,16 @@
 
 | Project | Link | Description | Tech Stack |
 |---|---|---|---|
-| Undergraduate Thesis | [GitHub](https://github.com/Junxiao-Liao/Doc-Ocr-Categorizer) | Document OCR & classification: RapidOCR + semantic embedding + pgvector recommendation | React, FastAPI, PostgreSQL, MinIO, RapidOCR, pgvector |
-| SimpleBackendFramework | [GitHub](https://github.com/Junxiao-Liao/SimpleBackendFramework) | HTTP/1.1 server from raw TCP: routing, custom thread pool, concurrent collections | C#, .NET 8 |
-| r-listener | [GitHub](https://github.com/Junxiao-Liao/r-listener) | Multi-tenant serverless music streaming on Cloudflare Workers: audio/LRC upload & streaming, playlists, queue, admin panel | Hono v4, Drizzle ORM, D1, R2, Svelte 5, TanStack Query |
-| Merge-Images-Web | [GitHub](https://github.com/Junxiao-Liao/Merge-Images-Web) | Rust/WASM image stitching in a Web Worker with NCC-based overlap detection | Rust, WASM, SvelteKit 5, Tailwind v4 |
+| acpc | [GitHub](https://github.com/Junxiao-Liao/acpc) | Multi-harness agent orchestrator via ACP. Harness-like TUI, Electron desktop, and web chat/remote control | Rust, Ratatui, Axum, Turso, Electron, React, TypeScript, Podman |
+| lh | [GitHub](https://github.com/Junxiao-Liao/lh) | Lightweight AI coding agent harness with a Lua extension system and optional Linux microVM sandboxing | Rust, Ratatui, Lua (mlua), Turso, Toasty, microsandbox, ACP |
+| Merge-Images | [Desktop](https://github.com/Junxiao-Liao/Merge-Images), [Web](https://github.com/Junxiao-Liao/Merge-Images-Web), [Model](https://huggingface.co/jxxxll/scrollstitch-onnx) | Cross-platform desktop app and Web PWA for image merging and scrolling-screenshot stitching using a custom ONNX model | PyTorch, C#, F#, .NET, Avalonia, React, Web Workers |
+| r-listener | [GitHub](https://github.com/Junxiao-Liao/r-listener) | Multi-tenant serverless music streaming on Cloudflare Workers | Hono v4, Drizzle ORM, D1, R2, React, MUI, TanStack Query, Zustand |
 
 ## Skills
 
-- **Languages**: Python, TypeScript, C#, PHP, C++, Rust
-- **Backend**: NestJS, FastAPI, ASP.NET, CodeIgniter; GraphQL, gRPC, REST; TypeORM, SQLAlchemy, Prisma
-- **Frontend**: React, Redux, Apollo Client
+- **Languages**: Python, TypeScript, C#, F#, Lua, PHP, C++, Rust
+- **Backend**: NestJS, FastAPI, ASP.NET, Axum, Hono, CodeIgniter; GraphQL, gRPC, REST; TypeORM, SQLAlchemy, Prisma
+- **Frontend**: React, Redux; Electron; Avalonia
 - **Data**: PostgreSQL, TimescaleDB, pgvector; MySQL, SQLite, Redis, MongoDB; MinIO; Polars, Prefect
-- **AI / Machine Learning**: PyTorch, Transformers, scikit-learn; LLM fine-tuning (LoRA); embeddings
+- **AI / Machine Learning**: PyTorch, Transformers, scikit-learn; LLM fine-tuning (LoRA); embeddings; Agent Protocols (ACP, MCP)
 - **Infrastructure**: Docker, Linux (POSIX, Bash, systemd), CI (GitHub Actions, Bitbucket Pipelines), Cloudflare Workers (D1, R2, Queues)
