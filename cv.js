@@ -57,10 +57,22 @@ async function loadCV(language = 'en') {
         currentLanguage = language;
         
         // Update active button
-        document.querySelectorAll('.lang-btn').forEach(btn => {
+        document.querySelectorAll('.lang-btn[data-lang]').forEach(btn => {
             btn.classList.remove('active');
         });
         document.getElementById(`lang-${language}`).classList.add('active');
+
+        // Update PDF download link for the active language (GitHub Releases latest, or local dist/ in dev)
+        const pdfLink = document.getElementById('download-pdf');
+        if (pdfLink) {
+            const pdfFilename = language === 'cn' ? 'Junxiao_Liao_CV_CN.pdf' : 'Junxiao_Liao_CV.pdf';
+            const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+            pdfLink.href = isLocal
+                ? `dist/${pdfFilename}`
+                : `https://github.com/Junxiao-Liao/Junxiao-Liao.github.io/releases/latest/download/${pdfFilename}`;
+            pdfLink.download = pdfFilename;
+            pdfLink.textContent = language === 'cn' ? '下载 PDF' : 'Download PDF';
+        }
         
     } catch (error) {
         console.error('Error loading CV:', error);
@@ -70,7 +82,7 @@ async function loadCV(language = 'en') {
 
 // Initialize language selector event listeners
 function initLanguageSelector() {
-    document.querySelectorAll('.lang-btn').forEach(btn => {
+    document.querySelectorAll('.lang-btn[data-lang]').forEach(btn => {
         btn.addEventListener('click', function() {
             const lang = this.getAttribute('data-lang');
             loadCV(lang);
@@ -78,11 +90,13 @@ function initLanguageSelector() {
     });
 }
 
+function getInitialLanguage() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('lang') === 'cn' ? 'cn' : 'en';
+}
+
 // Initialize when DOM is loaded
 document.addEventListener('DOMContentLoaded', function() {
     initLanguageSelector();
-    loadCV(); // Load default language (English)
+    loadCV(getInitialLanguage());
 });
-
-// Optional: keep for backward compatibility
-loadCV();

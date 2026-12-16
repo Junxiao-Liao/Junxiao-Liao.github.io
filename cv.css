@@ -17,8 +17,10 @@
     padding: 0.4rem 1rem;
     border-radius: 4px;
     cursor: pointer;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     font-size: 14px;
     font-weight: 500;
+    line-height: 1.2;
     transition: all 0.3s ease;
 }
 
@@ -34,6 +36,19 @@
 .lang-btn:focus {
     outline: none;
     box-shadow: 0 0 0 2px rgba(0, 64, 128, 0.3);
+}
+
+.pdf-btn {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    margin-left: 0.5rem;
+    background-color: #f0f6fc;
+}
+
+.pdf-btn:hover {
+    background-color: #004080;
+    color: #ffffff;
 }
 
 @media print {
@@ -85,14 +100,14 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
-/* English CV - Times New Roman */
+/* English CV - Times New Roman (Liberation Serif is metric-compatible on Linux CI) */
 body, #cv-content {
-    font-family: 'Times New Roman', Times, serif;
+    font-family: 'Times New Roman', 'Liberation Serif', Times, serif;
 }
 
 #cv-content:lang(en),
 #cv-content:lang(en) * {
-    font-family: 'Times New Roman', Times, serif;
+    font-family: 'Times New Roman', 'Liberation Serif', Times, serif;
 }
 
 @font-face {
@@ -263,7 +278,8 @@ ol {
 body > ul,
 #cv-content > ul {
     column-count: 2;
-    column-gap: 1.5rem;
+    column-gap: 0.6rem;
+    padding-left: 0;
     /* Optional: ensure better vertical alignment */
     margin-top: 0.25rem;
     margin-bottom: 0.25rem;
@@ -279,6 +295,7 @@ body > ol,
 body > ul > li,
 #cv-content > ul > li {
     break-inside: avoid;
+    margin-left: 1.4rem;
 }
 
 /* Nested unordered lists: force single column */

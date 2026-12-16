@@ -1,0 +1,78 @@
+name: Build CV PDF Release
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - cv.md
+      - cv-cn.md
+      - cv.css
+      - cv.js
+      - index.html
+      - scripts/build-pdf.mjs
+      - .github/workflows/build-pdf.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-cv-pdf
+  cancel-in-progress: true
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+
+      - name: Ensure metric-compatible Times font (Liberation Serif) and Chrome
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-liberation
+          google-chrome --version
+
+      - name: Build exact 1-page A4 PDFs
+        run: node scripts/build-pdf.mjs --out-dir dist
+
+      - name: Publish latest release and delete old releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          SHORT_SHA="${GITHUB_SHA::7}"
+          NEW_TAG="cv-${SHORT_SHA}"
+          OLD_TAGS="$(gh release list --limit 100 --json tagName --jq '.[].tagName')"
+
+          if echo "$OLD_TAGS" | grep -qx "$NEW_TAG"; then
+            gh release upload "$NEW_TAG" \
+              dist/Junxiao_Liao_CV.pdf \
+              dist/Junxiao_Liao_CV_CN.pdf \
+              --clobber
+            gh release edit "$NEW_TAG" \
+              --latest \
+              --title "CV PDF (${SHORT_SHA})" \
+              --notes "Auto-built 1-page A4 PDFs from commit \`${SHORT_SHA}\`."
+          else
+            gh release create "$NEW_TAG" \
+              dist/Junxiao_Liao_CV.pdf \
+              dist/Junxiao_Liao_CV_CN.pdf \
+              --target "$GITHUB_SHA" \
+              --title "CV PDF (${SHORT_SHA})" \
+              --notes "Auto-built 1-page A4 PDFs from commit \`${SHORT_SHA}\`." \
+              --latest
+          fi
+
+          for tag in $OLD_TAGS; do
+            if [ "$tag" != "$NEW_TAG" ]; then
+              gh release delete "$tag" --yes --cleanup-tag || true
+            fi
+          done
